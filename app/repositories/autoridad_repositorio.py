@@ -20,16 +20,12 @@ class AutoridadRepository:
         return Autoridad.query.get(autoridad_id)
     
     @staticmethod
-    def actualizar_autoridad(autoridad_id, autoridad) -> Autoridad | None:
+    def actualizar_autoridad(autoridad) -> Autoridad | None:
         """Actualiza una autoridad existente"""
-        existing_autoridad = AutoridadRepository.buscar_por_id(autoridad_id)
-        if existing_autoridad:
-            existing_autoridad.nombre = autoridad.nombre
-            existing_autoridad.descripcion = autoridad.descripcion
-            db.session.commit()
-            return existing_autoridad
-        return None
-    
+        existing_autoridad = AutoridadRepository.merge(autoridad)
+        if not existing_autoridad:
+            return None
+        return existing_autoridad
     #revisar actualizar_autoridad 
     
     @staticmethod
